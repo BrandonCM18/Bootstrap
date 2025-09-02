@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CapStore - Demo de Funcionalidades</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        .demo-container {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(10px);
+        }
+        .feature-card {
+            transition: all 0.3s ease;
+            border: none;
+            border-radius: 15px;
+            overflow: hidden;
+        }
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+        }
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            font-size: 2rem;
+        }
+        .gradient-1 { background: linear-gradient(45deg, #ff6b6b, #ee5a24); }
+        .gradient-2 { background: linear-gradient(45deg, #4834d4, #686de0); }
+        .gradient-3 { background: linear-gradient(45deg, #00d2d3, #54a0ff); }
+        .gradient-4 { background: linear-gradient(45deg, #ff9ff3, #f368e0); }
+        .gradient-5 { background: linear-gradient(45deg, #feca57, #ff9ff3); }
+        .gradient-6 { background: linear-gradient(45deg, #48dbfb, #0abde3); }
+        .gradient-7 { background: linear-gradient(45deg, #ff6348, #ff4757); }
+        .gradient-8 { background: linear-gradient(45deg, #2ed573, #7bed9f); }
+        
+        .demo-btn {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            border: none;
+            color: white;
+            padding: 12px 30px;
+            border-radius: 25px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+        .demo-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+            color: white;
+        }
+        
+        .tech-badge {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            margin: 2px;
+            display: inline-block;
+        }
+        
+        .stats-card {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 2rem;
+            text-align: center;
+            color: white;
+            backdrop-filter: blur(10px);
+        }
+        
+        .floating {
+            animation: floating 3s ease-in-out infinite;
+        }
+        
+        @keyframes floating {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container py-5">
+        <div class="demo-container p-5">
+            <!-- Header -->
+            <div class="text-center mb-5">
+                <h1 class="display-4 fw-bold text-gradient mb-3">
+                    <i class="fas fa-baseball-cap me-3"></i>CapStore Demo
+                </h1>
+                <p class="lead text-muted">Explora todas las funcionalidades de nuestra tienda de gorras premium</p>
+                <a href="index.html" class="demo-btn">
+                    <i class="fas fa-rocket me-2"></i>Ver Tienda Completa
+                </a>
+            </div>
+            
+            <!-- Estadísticas -->
+            <div class="row mb-5">
+                <div class="col-md-3 mb-3">
+                    <div class="stats-card">
+                        <h3 class="fw-bold">8</h3>
+                        <p class="mb-0">Productos</p>
+                    </div>
+                </div>
+                <div class="col-md-3 mb-3">
+                    <div class="stats-card">
+                        <h3 class="fw-bold">4</h3>
+                        <p class="mb-0">Categorías</p>
+                    </div>
+                </div>
+                <div class="col-md-3 mb-3">
+                    <div class="stats-card">
+                        <h3 class="fw-bold">100%</h3>
+                        <p class="mb-0">Responsive</p>
+                    </div>
+                </div>
+                <div class="col-md-3 mb-3">
+                    <div class="stats-card">
+                        <h3 class="fw-bold">3D</h3>
+                        <p class="mb-0">Animaciones</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Características Principales -->
+            <div class="row mb-5">
+                <div class="col-12">
+                    <h2 class="text-center mb-4 fw-bold">✨ Características Principales</h2>
+                </div>
+                
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="card feature-card h-100">
+                        <div class="card-body text-center p-4">
+                            <div class="feature-icon gradient-1">
+                                <i class="fas fa-mobile-alt text-white"></i>
+                            </div>
+                            <h5 class="card-title fw-bold">Diseño Responsivo</h5>
+                            <p class="card-text text-muted">Optimizado para móviles, tablets y desktop con Bootstrap 5.3</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="card feature-card h-100">
+                        <div class="card-body text-center p-4">
+                            <div class="feature-icon gradient-2">
+                                <i class="fas fa-shopping-cart text-white"></i>
+                            </div>
+                            <h5 class="card-title fw-bold">Carrito Inteligente</h5>
+                            <p class="card-text text-muted">Gestión completa con localStorage y animaciones fluidas</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="card feature-card h-100">
+                        <div class="card-body text-center p-4">
+                            <div class="feature-icon gradient-3">
+                                <i class="fas fa-cube text-white"></i>
+                            </div>
+                            <h5 class="card-title fw-bold">Vista 3D</h5>
+                            <p class="card-text text-muted">Visualización interactiva de gorras con animaciones 3D</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="card feature-card h-100">
+                        <div class="card-body text-center p-4">
+                            <div class="feature-icon gradient-4">
+                                <i class="fas fa-filter text-white"></i>
+                            </div>
+                            <h5 class="card-title fw-bold">Filtros Avanzados</h5>
+                            <p class="card-text text-muted">Filtra por categoría: Baseball, Snapback, Fitted, Bucket</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="card feature-card h-100">
+                        <div class="card-body text-center p-4">
+                            <div class="feature-icon gradient-5">
+                                <i class="fas fa-magic text-white"></i>
+                            </div>
+                            <h5 class="card-title fw-bold">Animaciones Fluidas</h5>
+                            <p class="card-text text-muted">Transiciones suaves, hover effects y partículas flotantes</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="card feature-card h-100">
+                        <div class="card-body text-center p-4">
+                            <div class="feature-icon gradient-6">
+                                <i class="fas fa-credit-card text-white"></i>
+                            </div>
+                            <h5 class="card-title fw-bold">Checkout Simulado</h5>
+                            <p class="card-text text-muted">Flujo completo de compra con confirmación de pedido</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Tecnologías -->
+            <div class="row mb-5">
+                <div class="col-12">
+                    <h2 class="text-center mb-4 fw-bold">🛠️ Tecnologías Utilizadas</h2>
+                    <div class="text-center">
+                        <span class="tech-badge">HTML5</span>
+                        <span class="tech-badge">CSS3</span>
+                        <span class="tech-badge">JavaScript ES6+</span>
+                        <span class="tech-badge">Bootstrap 5.3</span>
+                        <span class="tech-badge">Font Awesome 6.4</span>
+                        <span class="tech-badge">Google Fonts</span>
+                        <span class="tech-badge">Three.js</span>
+                        <span class="tech-badge">LocalStorage</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Funcionalidades Detalladas -->
+            <div class="row mb-5">
+                <div class="col-12">
+                    <h2 class="text-center mb-4 fw-bold">🎯 Funcionalidades Detalladas</h2>
+                </div>
+                
+                <div class="col-md-6 mb-4">
+                    <div class="card border-0 shadow-sm">
+                        <div class="card-body">
+                            <h5 class="card-title fw-bold text-primary">
+                                <i class="fas fa-store me-2"></i>Catálogo de Productos
+                            </h5>
+                            <ul class="list-unstyled">
+                                <li><i class="fas fa-check text-success me-2"></i>8 productos diferentes</li>
+                                <li><i class="fas fa-check text-success me-2"></i>4 categorías de gorras</li>
+                                <li><i class="fas fa-check text-success me-2"></i>Badges especiales (Popular, Nuevo, Premium)</li>
+                                <li><i class="fas fa-check text-success me-2"></i>Precios en formato monetario</li>
+                                <li><i class="fas fa-check text-success me-2"></i>Imágenes de alta calidad</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 mb-4">
+                    <div class="card border-0 shadow-sm">
+                        <div class="card-body">
+                            <h5 class="card-title fw-bold text-primary">
+                                <i class="fas fa-shopping-bag me-2"></i>Experiencia de Compra
+                            </h5>
+                            <ul class="list-unstyled">
+                                <li><i class="fas fa-check text-success me-2"></i>Agregar al carrito con animación</li>
+                                <li><i class="fas fa-check text-success me-2"></i>Modificar cantidades</li>
+                                <li><i class="fas fa-check text-success me-2"></i>Remover productos</li>
+                                <li><i class="fas fa-check text-success me-2"></i>Cálculo automático de total</li>
+                                <li><i class="fas fa-check text-success me-2"></i>Persistencia en localStorage</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 mb-4">
+                    <div class="card border-0 shadow-sm">
+                        <div class="card-body">
+                            <h5 class="card-title fw-bold text-primary">
+                                <i class="fas fa-palette me-2"></i>Diseño y Animaciones
+                            </h5>
+                            <ul class="list-unstyled">
+                                <li><i class="fas fa-check text-success me-2"></i>Partículas flotantes en hero</li>
+                                <li><i class="fas fa-check text-success me-2"></i>Gorras 3D con rotación</li>
+                                <li><i class="fas fa-check text-success me-2"></i>Hover effects en productos</li>
+                                <li><i class="fas fa-check text-success me-2"></i>Transiciones suaves</li>
+                                <li><i class="fas fa-check text-success me-2"></i>Efectos de parallax</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 mb-4">
+                    <div class="card border-0 shadow-sm">
+                        <div class="card-body">
+                            <h5 class="card-title fw-bold text-primary">
+                                <i class="fas fa-mobile-alt me-2"></i>Responsive Design
+                            </h5>
+                            <ul class="list-unstyled">
+                                <li><i class="fas fa-check text-success me-2"></i>Móviles (320px - 768px)</li>
+                                <li><i class="fas fa-check text-success me-2"></i>Tablets (768px - 1024px)</li>
+                                <li><i class="fas fa-check text-success me-2"></i>Desktop (1024px+)</li>
+                                <li><i class="fas fa-check text-success me-2"></i>Breakpoints Bootstrap</li>
+                                <li><i class="fas fa-check text-success me-2"></i>Navegación adaptativa</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- CTA Final -->
+            <div class="text-center">
+                <div class="floating mb-4">
+                    <i class="fas fa-baseball-cap" style="font-size: 4rem; color: #667eea;"></i>
+                </div>
+                <h3 class="fw-bold mb-3">¿Listo para explorar CapStore?</h3>
+                <p class="text-muted mb-4">Descubre nuestra colección premium de gorras con la mejor experiencia de usuario</p>
+                <a href="index.html" class="demo-btn me-3">
+                    <i class="fas fa-shopping-bag me-2"></i>Ver Tienda
+                </a>
+                <a href="demo-3d.html" class="demo-btn me-3" style="background: linear-gradient(45deg, #4ecdc4, #44a08d);">
+                    <i class="fas fa-cube me-2"></i>Demo 3D
+                </a>
+                <a href="README.md" class="demo-btn" style="background: linear-gradient(45deg, #ff6b6b, #ee5a24);">
+                    <i class="fas fa-book me-2"></i>Documentación
+                </a>
+            </div>
+        </div>
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

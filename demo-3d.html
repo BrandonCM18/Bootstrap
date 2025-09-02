@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CapStore - Demo 3D</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        .demo-container {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(10px);
+        }
+        .hat-demo {
+            height: 300px;
+            border-radius: 15px;
+            background: linear-gradient(45deg, #f8f9fa, #e9ecef);
+            margin-bottom: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+        .hat-info {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 10px;
+            padding: 1rem;
+            margin-top: 1rem;
+        }
+        .controls {
+            background: rgba(0, 0, 0, 0.8);
+            color: white;
+            padding: 1rem;
+            border-radius: 10px;
+            margin-top: 1rem;
+        }
+        .btn-demo {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            border: none;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        .btn-demo:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <div class="container py-5">
+        <div class="demo-container p-5">
+            <!-- Header -->
+            <div class="text-center mb-5">
+                <h1 class="display-4 fw-bold mb-3">
+                    <i class="fas fa-images me-3"></i>Vista Detallada - CapStore
+                </h1>
+                <p class="lead text-muted">Explora las gorras con múltiples ángulos y zoom</p>
+                <a href="index.html" class="btn-demo me-3">
+                    <i class="fas fa-arrow-left me-2"></i>Volver a la Tienda
+                </a>
+                <a href="demo.html" class="btn-demo">
+                    <i class="fas fa-info-circle me-2"></i>Ver Demo General
+                </a>
+            </div>
+            
+            <!-- Galería de Imágenes -->
+            <div class="row mb-5">
+                <div class="col-12">
+                    <h2 class="text-center mb-4 fw-bold">📸 Galería de Imágenes</h2>
+                    <div class="row">
+                        <div class="col-lg-8 mx-auto">
+                            <div class="product-gallery">
+                                <div class="main-image-container">
+                                    <img id="demo-main-image" src="https://images.unsplash.com/photo-1588850561407-ed78c282e89b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                                         alt="Gorra de demostración" class="main-product-image">
+                                    <div class="image-zoom-overlay" id="demo-zoom-overlay">
+                                        <i class="fas fa-search-plus"></i>
+                                        <span>Haz clic para zoom</span>
+                                    </div>
+                                </div>
+                                <div class="thumbnail-container">
+                                    <div class="thumbnail active" onclick="changeDemoImage('https://images.unsplash.com/photo-1588850561407-ed78c282e89b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80', 0)">
+                                        <img src="https://images.unsplash.com/photo-1588850561407-ed78c282e89b?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" alt="Vista 1">
+                                    </div>
+                                    <div class="thumbnail" onclick="changeDemoImage('https://images.unsplash.com/photo-1521369909029-2afed882baee?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80', 1)">
+                                        <img src="https://images.unsplash.com/photo-1521369909029-2afed882baee?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" alt="Vista 2">
+                                    </div>
+                                    <div class="thumbnail" onclick="changeDemoImage('https://images.unsplash.com/photo-1553062407-98eeb64c6a62?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80', 2)">
+                                        <img src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" alt="Vista 3">
+                                    </div>
+                                    <div class="thumbnail" onclick="changeDemoImage('https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80', 3)">
+                                        <img src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" alt="Vista 4">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="controls text-center mt-4">
+                        <h5 class="mb-3">Funcionalidades:</h5>
+                        <div class="row">
+                            <div class="col-md-4">
+                                <i class="fas fa-images me-2"></i>
+                                <strong>Múltiples ángulos</strong> de cada producto
+                            </div>
+                            <div class="col-md-4">
+                                <i class="fas fa-search-plus me-2"></i>
+                                <strong>Zoom interactivo</strong> en las imágenes
+                            </div>
+                            <div class="col-md-4">
+                                <i class="fas fa-mobile-alt me-2"></i>
+                                <strong>Responsive</strong> para todos los dispositivos
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Tipos de Gorras -->
+            <div class="row mb-5">
+                <div class="col-12">
+                    <h2 class="text-center mb-4 fw-bold">🎨 Tipos de Gorras Disponibles</h2>
+                </div>
+                
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <div class="card border-0 shadow-sm">
+                        <div class="card-body text-center">
+                            <div class="hat-demo" id="baseball-hat" style="height: 200px;">
+                                <!-- Gorra de béisbol -->
+                            </div>
+                            <div class="hat-info">
+                                <h5 class="fw-bold">Baseball</h5>
+                                <p class="text-muted small">Gorra clásica con visera curva</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <div class="card border-0 shadow-sm">
+                        <div class="card-body text-center">
+                            <div class="hat-demo" id="snapback-hat" style="height: 200px;">
+                                <!-- Gorra snapback -->
+                            </div>
+                            <div class="hat-info">
+                                <h5 class="fw-bold">Snapback</h5>
+                                <p class="text-muted small">Ajuste con botones traseros</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <div class="card border-0 shadow-sm">
+                        <div class="card-body text-center">
+                            <div class="hat-demo" id="fitted-hat" style="height: 200px;">
+                                <!-- Gorra fitted -->
+                            </div>
+                            <div class="hat-info">
+                                <h5 class="fw-bold">Fitted</h5>
+                                <p class="text-muted small">Ajuste perfecto sin botones</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <div class="card border-0 shadow-sm">
+                        <div class="card-body text-center">
+                            <div class="hat-demo" id="bucket-hat" style="height: 200px;">
+                                <!-- Bucket hat -->
+                            </div>
+                            <div class="hat-info">
+                                <h5 class="fw-bold">Bucket</h5>
+                                <p class="text-muted small">Ala amplia y corona suave</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Características Técnicas -->
+            <div class="row mb-5">
+                <div class="col-12">
+                    <h2 class="text-center mb-4 fw-bold">⚙️ Características Técnicas</h2>
+                </div>
+                
+                <div class="col-md-6 mb-4">
+                    <div class="card border-0 shadow-sm">
+                        <div class="card-body">
+                            <h5 class="card-title fw-bold text-primary">
+                                <i class="fas fa-cube me-2"></i>Geometría 3D
+                            </h5>
+                            <ul class="list-unstyled">
+                                <li><i class="fas fa-check text-success me-2"></i>Geometrías personalizadas para cada tipo</li>
+                                <li><i class="fas fa-check text-success me-2"></i>Materiales con iluminación realista</li>
+                                <li><i class="fas fa-check text-success me-2"></i>Sombras y efectos de luz</li>
+                                <li><i class="fas fa-check text-success me-2"></i>Colores dinámicos por producto</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 mb-4">
+                    <div class="card border-0 shadow-sm">
+                        <div class="card-body">
+                            <h5 class="card-title fw-bold text-primary">
+                                <i class="fas fa-mouse-pointer me-2"></i>Interactividad
+                            </h5>
+                            <ul class="list-unstyled">
+                                <li><i class="fas fa-check text-success me-2"></i>Rotación con mouse</li>
+                                <li><i class="fas fa-check text-success me-2"></i>Zoom con scroll</li>
+                                <li><i class="fas fa-check text-success me-2"></i>Animaciones automáticas</li>
+                                <li><i class="fas fa-check text-success me-2"></i>Efectos de flotación</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- CTA Final -->
+            <div class="text-center">
+                <h3 class="fw-bold mb-3">¿Listo para ver las gorras en acción?</h3>
+                <p class="text-muted mb-4">Explora nuestra tienda completa con todas las funcionalidades 3D</p>
+                <a href="index.html" class="btn-demo">
+                    <i class="fas fa-shopping-bag me-2"></i>Ir a la Tienda
+                </a>
+            </div>
+        </div>
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Funcionalidad de la galería de demostración
+        document.addEventListener('DOMContentLoaded', () => {
+            setupDemoGallery();
+        });
+        
+        function setupDemoGallery() {
+            const mainImage = document.getElementById('demo-main-image');
+            const zoomOverlay = document.getElementById('demo-zoom-overlay');
+            
+            if (!mainImage || !zoomOverlay) return;
+            
+            let isZoomed = false;
+            
+            mainImage.addEventListener('click', () => {
+                if (!isZoomed) {
+                    // Activar zoom
+                    mainImage.style.transform = 'scale(2)';
+                    mainImage.style.cursor = 'zoom-out';
+                    zoomOverlay.style.opacity = '0';
+                    isZoomed = true;
+                } else {
+                    // Desactivar zoom
+                    mainImage.style.transform = 'scale(1)';
+                    mainImage.style.cursor = 'zoom-in';
+                    zoomOverlay.style.opacity = '1';
+                    isZoomed = false;
+                }
+            });
+            
+            // Mostrar overlay al hacer hover
+            mainImage.addEventListener('mouseenter', () => {
+                if (!isZoomed) {
+                    zoomOverlay.style.opacity = '1';
+                }
+            });
+            
+            mainImage.addEventListener('mouseleave', () => {
+                if (!isZoomed) {
+                    zoomOverlay.style.opacity = '0';
+                }
+            });
+        }
+        
+        function changeDemoImage(imageSrc, index) {
+            const mainImage = document.getElementById('demo-main-image');
+            const thumbnails = document.querySelectorAll('.thumbnail');
+            
+            if (mainImage) {
+                mainImage.src = imageSrc;
+                // Resetear zoom si está activo
+                mainImage.style.transform = 'scale(1)';
+                mainImage.style.cursor = 'zoom-in';
+            }
+            
+            // Actualizar thumbnails activos
+            thumbnails.forEach((thumb, i) => {
+                thumb.classList.toggle('active', i === index);
+            });
+        }
+    </script>
+</body>
+</html>
